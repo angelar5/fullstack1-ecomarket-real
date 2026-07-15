@@ -1,7 +1,7 @@
 
 services:
   mysql:
-    image: mysql:8
+    image: mysql:8.0
     environment:
       MYSQL_ROOT_PASSWORD: root
       MYSQL_DATABASE: ecomarket
@@ -9,6 +9,11 @@ services:
       - "3306:3306"
     networks:
       - ecomarket-network
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-proot"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
 
   user-service:
     build: ./user-service
@@ -16,11 +21,13 @@ services:
       - "8081:8080"
     environment:
       - SERVER_PORT=8080
+      - SPRING_FLYWAY_TABLE=flyway_history_user
       - SPRING_DATASOURCE_URL=jdbc:mysql://mysql:3306/ecomarket?createDatabaseIfNotExist=true
       - SPRING_DATASOURCE_USERNAME=root
       - SPRING_DATASOURCE_PASSWORD=root
     depends_on:
-      - mysql
+      mysql:
+        condition: service_healthy
     networks:
       - ecomarket-network
 
@@ -30,11 +37,13 @@ services:
       - "8082:8080"
     environment:
       - SERVER_PORT=8080
+      - SPRING_FLYWAY_TABLE=flyway_history_auth
       - SPRING_DATASOURCE_URL=jdbc:mysql://mysql:3306/ecomarket?createDatabaseIfNotExist=true
       - SPRING_DATASOURCE_USERNAME=root
       - SPRING_DATASOURCE_PASSWORD=root
     depends_on:
-      - mysql
+      mysql:
+        condition: service_healthy
     networks:
       - ecomarket-network
 
@@ -44,11 +53,13 @@ services:
       - "8091:8080"
     environment:
       - SERVER_PORT=8080
+      - SPRING_FLYWAY_TABLE=flyway_history_inventory
       - SPRING_DATASOURCE_URL=jdbc:mysql://mysql:3306/ecomarket?createDatabaseIfNotExist=true
       - SPRING_DATASOURCE_USERNAME=root
       - SPRING_DATASOURCE_PASSWORD=root
     depends_on:
-      - mysql
+      mysql:
+        condition: service_healthy
     networks:
       - ecomarket-network
 
@@ -58,11 +69,13 @@ services:
       - "8084:8080"
     environment:
       - SERVER_PORT=8080
+      - SPRING_FLYWAY_TABLE=flyway_history_order
       - SPRING_DATASOURCE_URL=jdbc:mysql://mysql:3306/ecomarket?createDatabaseIfNotExist=true
       - SPRING_DATASOURCE_USERNAME=root
       - SPRING_DATASOURCE_PASSWORD=root
     depends_on:
-      - mysql
+      mysql:
+        condition: service_healthy
     networks:
       - ecomarket-network
 
@@ -72,11 +85,13 @@ services:
       - "8085:8080"
     environment:
       - SERVER_PORT=8080
+      - SPRING_FLYWAY_TABLE=flyway_history_store
       - SPRING_DATASOURCE_URL=jdbc:mysql://mysql:3306/ecomarket?createDatabaseIfNotExist=true
       - SPRING_DATASOURCE_USERNAME=root
       - SPRING_DATASOURCE_PASSWORD=root
     depends_on:
-      - mysql
+      mysql:
+        condition: service_healthy
     networks:
       - ecomarket-network
 
@@ -86,11 +101,13 @@ services:
       - "8086:8080"
     environment:
       - SERVER_PORT=8080
+      - SPRING_FLYWAY_TABLE=flyway_history_shipping
       - SPRING_DATASOURCE_URL=jdbc:mysql://mysql:3306/ecomarket?createDatabaseIfNotExist=true
       - SPRING_DATASOURCE_USERNAME=root
       - SPRING_DATASOURCE_PASSWORD=root
     depends_on:
-      - mysql
+      mysql:
+        condition: service_healthy
     networks:
       - ecomarket-network
 
@@ -100,11 +117,13 @@ services:
       - "8087:8080"
     environment:
       - SERVER_PORT=8080
+      - SPRING_FLYWAY_TABLE=flyway_history_supplier
       - SPRING_DATASOURCE_URL=jdbc:mysql://mysql:3306/ecomarket?createDatabaseIfNotExist=true
       - SPRING_DATASOURCE_USERNAME=root
       - SPRING_DATASOURCE_PASSWORD=root
     depends_on:
-      - mysql
+      mysql:
+        condition: service_healthy
     networks:
       - ecomarket-network
 
@@ -114,11 +133,13 @@ services:
       - "8088:8080"
     environment:
       - SERVER_PORT=8080
+      - SPRING_FLYWAY_TABLE=flyway_history_billing
       - SPRING_DATASOURCE_URL=jdbc:mysql://mysql:3306/ecomarket?createDatabaseIfNotExist=true
       - SPRING_DATASOURCE_USERNAME=root
       - SPRING_DATASOURCE_PASSWORD=root
     depends_on:
-      - mysql
+      mysql:
+        condition: service_healthy
     networks:
       - ecomarket-network
 
@@ -128,11 +149,13 @@ services:
       - "8089:8080"
     environment:
       - SERVER_PORT=8080
+      - SPRING_FLYWAY_TABLE=flyway_history_review
       - SPRING_DATASOURCE_URL=jdbc:mysql://mysql:3306/ecomarket?createDatabaseIfNotExist=true
       - SPRING_DATASOURCE_USERNAME=root
       - SPRING_DATASOURCE_PASSWORD=root
     depends_on:
-      - mysql
+      mysql:
+        condition: service_healthy
     networks:
       - ecomarket-network
 
@@ -142,11 +165,13 @@ services:
       - "8090:8080"
     environment:
       - SERVER_PORT=8080
+      - SPRING_FLYWAY_TABLE=flyway_history_coupon
       - SPRING_DATASOURCE_URL=jdbc:mysql://mysql:3306/ecomarket?createDatabaseIfNotExist=true
       - SPRING_DATASOURCE_USERNAME=root
       - SPRING_DATASOURCE_PASSWORD=root
     depends_on:
-      - mysql
+      mysql:
+        condition: service_healthy
     networks:
       - ecomarket-network
 

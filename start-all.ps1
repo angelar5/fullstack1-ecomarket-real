@@ -25,7 +25,7 @@ foreach ($service in $services) {
     Write-Host "-> Levantando $service..." -ForegroundColor Magenta
     
     # Abre una nueva ventana de PowerShell, le pone de titulo el nombre del servicio y ejecuta bootRun
-    Start-Process powershell -ArgumentList "-NoExit", "-Command", "$Host.UI.RawUI.WindowTitle = '$service'; .\gradlew :$service:bootRun"
+    Start-Process powershell -ArgumentList "-NoExit", "-Command", "`$Host.UI.RawUI.WindowTitle = '$service'; .\gradlew :${service}:bootRun"
     
     # Pausa de 3 segundos entre cada servicio para no colapsar el procesador
     Start-Sleep -Seconds 3 
