@@ -60,12 +60,19 @@ Todas las peticiones del cliente deben pasar a través del `gateway-service` (`h
 
 ## 📖 Documentación Swagger / OpenAPI
 
-La documentación de la API ha sido generada con `springdoc-openapi`. Una vez que los servicios estén corriendo, puedes explorar visualmente los endpoints y probar peticiones ingresando a la interfaz de Swagger de cada microservicio respectivo:
+La documentación de la API ha sido generada con `springdoc-openapi`. Una vez que los servicios estén corriendo localmente, puedes explorar visualmente los endpoints y probar peticiones ingresando a la interfaz de Swagger de cada microservicio:
 
-- **Order Service:** [http://localhost:8084/swagger-ui.html](http://localhost:8084/swagger-ui.html)
-- **Inventory Service:** [http://localhost:8091/swagger-ui.html](http://localhost:8091/swagger-ui.html)
+- **API Gateway:** [http://localhost:8080/swagger-ui.html](http://localhost:8080/swagger-ui.html)
 - **User Service:** [http://localhost:8081/swagger-ui.html](http://localhost:8081/swagger-ui.html)
-- *(El mismo patrón `http://localhost:[PUERTO]/swagger-ui.html` aplica para el resto de los servicios).*
+- **Auth Service:** [http://localhost:8082/swagger-ui.html](http://localhost:8082/swagger-ui.html)
+- **Order Service:** [http://localhost:8084/swagger-ui.html](http://localhost:8084/swagger-ui.html)
+- **Store Service:** [http://localhost:8085/swagger-ui.html](http://localhost:8085/swagger-ui.html)
+- **Shipping Service:** [http://localhost:8086/swagger-ui.html](http://localhost:8086/swagger-ui.html)
+- **Supplier Service:** [http://localhost:8087/swagger-ui.html](http://localhost:8087/swagger-ui.html)
+- **Billing Service:** [http://localhost:8088/swagger-ui.html](http://localhost:8088/swagger-ui.html)
+- **Review Service:** [http://localhost:8089/swagger-ui.html](http://localhost:8089/swagger-ui.html)
+- **Coupon Service:** [http://localhost:8090/swagger-ui.html](http://localhost:8090/swagger-ui.html)
+- **Inventory Service:** [http://localhost:8091/swagger-ui.html](http://localhost:8091/swagger-ui.html)
 
 ---
 
