@@ -1,6 +1,6 @@
 package com.ecomarket.authservice.service;
 
-import com.ecomarket.authservice.entity.RolePermission;
+
 import com.ecomarket.authservice.repository.RolePermissionRepository;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -19,7 +19,7 @@ public class AuthService {
     public List<String> getPermissionsByRole(String roleName) {
         log.info("Consultando permisos para el rol: {}", roleName);
         return repository.findByRoleName(roleName).stream()
-                .map(RolePermission::getPermissionKey)
+                .map(rp -> rp.getPermissionKey())
                 .collect(Collectors.toList());
     }
 }

@@ -1,5 +1,5 @@
 package com.ecomarket.authservice.controller;
-import com.ecomarket.authservice.entity.RolePermission;
+
 import com.ecomarket.authservice.service.AuthService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;

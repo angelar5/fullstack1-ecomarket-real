@@ -1,6 +1,6 @@
 package com.ecomarket.couponservice.service;
 
-import com.ecomarket.couponservice.entity.Coupon;
+
 import com.ecomarket.couponservice.repository.CouponRepository;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -16,8 +16,8 @@ public class CouponService {
     public Double validateCoupon(String code) {
         log.info("Validando cupón: {}", code);
         return repository.findByCode(code)
-                .filter(Coupon::getActive)
-                .map(Coupon::getDiscountPercent)
+                .filter(c -> c.getActive())
+                .map(c -> c.getDiscountPercent())
                 .orElse(0.0);
     }
 }

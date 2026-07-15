@@ -1,5 +1,5 @@
 package com.ecomarket.couponservice.controller;
-import com.ecomarket.couponservice.entity.Coupon;
+
 import com.ecomarket.couponservice.service.CouponService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;

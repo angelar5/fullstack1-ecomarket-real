@@ -8,8 +8,8 @@ import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
-import java.math.BigDecimal;
-import java.time.LocalDateTime;
+
+
 import java.util.*;
 @Tag(name = "Invoice", description = "Endpoints para la gestion de Invoice")
 @RestController @RequestMapping("/api/invoices") @RequiredArgsConstructor
